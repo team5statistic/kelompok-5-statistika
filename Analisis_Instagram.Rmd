@@ -1,0 +1,146 @@
+---
+title: "Analisis_Istagram"
+author: "Kelompok 5"
+date: "`r format(Sys.Date(), '%d %B %Y')`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    number_sections: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+```
+
+# Pendahuluan
+
+Penelitian ini mengkaji penggunaan Instagram oleh mahasiswa untuk berkenalan, mendapat teman baru, dan menjaga hubungan. Data berasal dari survei online terhadap 55 mahasiswa.
+
+# Data
+
+Data survei ditulis langsung di dalam dokumen ini, jadi tidak perlu file CSV dan tidak akan muncul error *file not found*.
+
+```{r data}
+df <- data.frame(
+  jurusan = c("Informatika","Informatika","Informatika","Informatika","Teknik Sipil","Informatika","Informatika","Informatika","Informatika","Informatika","Informatika","Statistika","Informatika","Informatika","Informatika","Informatika","Teknik Elektro","Teknik Sipil","Teknik Industri","Informatika","Teknik Mesin","Informatika","Informatika","Teknik Metalurgi","Teknik Metalurgi","Informatika","Informatika","Teknik Sipil","Teknik Mesin","Teknik Mesin","Informatika","Teknik Mesin","Informatika","Teknik Elektro","Informatika","Informatika","Teknik Sipil","Informatika","Informatika","Teknik Elektro","Teknik Industri","Teknik Kimia","Teknik Kimia","Teknik Sipil","Teknik Mesin","Informatika","Teknik Industri","Teknik Elektro","Informatika","Informatika","Informatika","Teknik Elektro","Teknik Sipil","Teknik Industri","Informatika"),
+  angkatan = c("2026","2026","2026","2026","2026","2026","2026","2026","2026","2026","2026","2024","2025","2026","2026","2026","2025","2026","2026","2026","2026","2026","2026","2025","2025","2026","2026","2026","2026","2024","2026","2026","2026","2025","2026","2026","2026","2026","2026","2026","2026","2026","2026","2026","2026","2025","2026","2026","2026","2026","2025","2026","2026","2026","2026"),
+  akun = c("Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Tidak","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya"),
+  frekuensi = c("Lebih dari 5 kali sehari","Lebih dari 5 kali sehari","3-5 kali sehari","Jarang","Lebih dari 5 kali sehari","Lebih dari 5 kali sehari","1-2 kali sehari","3-5 kali sehari","Jarang","Jarang","Jarang","3-5 kali sehari","3-5 kali sehari","Lebih dari 5 kali sehari","Lebih dari 5 kali sehari","3-5 kali sehari","Jarang","Jarang","Lebih dari 5 kali sehari","Jarang","Lebih dari 5 kali sehari","3-5 kali sehari","Lebih dari 5 kali sehari","Lebih dari 5 kali sehari","3-5 kali sehari","Lebih dari 5 kali sehari","1-2 kali sehari","Jarang","3-5 kali sehari","Jarang","Lebih dari 5 kali sehari","1-2 kali sehari","Lebih dari 5 kali sehari","Lebih dari 5 kali sehari","Lebih dari 5 kali sehari","3-5 kali sehari","1-2 kali sehari","3-5 kali sehari","Jarang","3-5 kali sehari","3-5 kali sehari","Lebih dari 5 kali sehari","Lebih dari 5 kali sehari","Lebih dari 5 kali sehari","3-5 kali sehari","1-2 kali sehari","3-5 kali sehari","1-2 kali sehari","1-2 kali sehari","3-5 kali sehari","1-2 kali sehari","Lebih dari 5 kali sehari","1-2 kali sehari","3-5 kali sehari","1-2 kali sehari"),
+  berkenalan = c("Kadang-kadang","Sering","Sering","Tidak pernah","Kadang-kadang","Kadang-kadang","Kadang-kadang","Sering","Kadang-kadang","Kadang-kadang","Sering","Sering","Kadang-kadang","Kadang-kadang","Sering","Kadang-kadang","Tidak pernah","Tidak pernah","Sering","Kadang-kadang","Kadang-kadang","Sering","Kadang-kadang","Sering","Kadang-kadang","Tidak pernah","Kadang-kadang","Sering","Kadang-kadang","Tidak pernah","Sering","Kadang-kadang","Sering","Kadang-kadang","Sering","Kadang-kadang","Sering","Kadang-kadang","Kadang-kadang","Kadang-kadang","Kadang-kadang","Sering","Kadang-kadang","Sering","Kadang-kadang","Kadang-kadang","Kadang-kadang","Kadang-kadang","Tidak pernah","Kadang-kadang","Kadang-kadang","Sering","Tidak pernah","Kadang-kadang","Kadang-kadang"),
+  teman_baru = c("Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Tidak","Tidak","Ya","Tidak","Tidak","Ya","Ya","Ya","Ya","Tidak","Ya","Ya","Ya","Tidak","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Tidak","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Ya","Tidak","Ya","Ya","Tidak","Ya","Ya"),
+  fitur = c("Direct Message (DM)","Follow akun mahasiswa lain","Instagram Story","Komentar","Follow akun mahasiswa lain","Follow akun mahasiswa lain","Direct Message (DM)","Follow akun mahasiswa lain","Komentar","Direct Message (DM)","Komentar","Live Instagram","Instagram Story","Direct Message (DM)","Instagram Story","Komentar","Follow akun mahasiswa lain","Live Instagram","Instagram Story","Follow akun mahasiswa lain","Direct Message (DM)","Instagram Story","Follow akun mahasiswa lain","Follow akun mahasiswa lain","Follow akun mahasiswa lain","Direct Message (DM)","Instagram Story","Direct Message (DM)","Follow akun mahasiswa lain","Direct Message (DM)","Follow akun mahasiswa lain","Follow akun mahasiswa lain","Instagram Story","Follow akun mahasiswa lain","Follow akun mahasiswa lain","Follow akun mahasiswa lain","Follow akun mahasiswa lain","Direct Message (DM)","Follow akun mahasiswa lain","Follow akun mahasiswa lain","Direct Message (DM)","Follow akun mahasiswa lain","Follow akun mahasiswa lain","Follow akun mahasiswa lain","Follow akun mahasiswa lain","Direct Message (DM)","Follow akun mahasiswa lain","Direct Message (DM)","Komentar","Follow akun mahasiswa lain","Direct Message (DM)","Komentar","Instagram Story","Follow akun mahasiswa lain","Follow akun mahasiswa lain"),
+  menjaga = c("Sangat membantu","Sangat membantu","Sangat membantu","Membantu","Membantu","Membantu","Sangat membantu","Membantu","Membantu","Cukup membantu","Membantu","Membantu","Cukup membantu","Membantu","Sangat membantu","Cukup membantu","Tidak membantu","Tidak membantu","Membantu","Cukup membantu","Sangat membantu","Sangat membantu","Membantu","Sangat membantu","Sangat membantu","Cukup membantu","Membantu","Sangat membantu","Membantu","Membantu","Membantu","Membantu","Cukup membantu","Sangat membantu","Membantu","Sangat membantu","Cukup membantu","Membantu","Membantu","Cukup membantu","Cukup membantu","Tidak membantu","Tidak membantu","Sangat membantu","Membantu","Membantu","Cukup membantu","Membantu","Sangat membantu","Cukup membantu","Membantu","Membantu","Cukup membantu","Membantu","Cukup membantu"),
+  efektivitas = c("Sangat efektif","Sangat efektif","Efektif","Efektif","Sangat efektif",NA,"Sangat efektif","Efektif","Efektif","Cukup efektif","Efektif","Efektif","Sangat efektif","Efektif","Sangat efektif","Cukup efektif","Cukup efektif","Tidak efektif","Efektif","Efektif","Cukup efektif","Efektif","Efektif","Sangat efektif","Cukup efektif","Cukup efektif","Cukup efektif","Sangat efektif","Efektif","Efektif","Sangat efektif","Efektif","Sangat efektif","Sangat efektif","Efektif","Sangat efektif","Cukup efektif","Efektif","Cukup efektif","Cukup efektif","Efektif","Cukup efektif","Cukup efektif","Efektif","Efektif","Cukup efektif","Cukup efektif","Efektif","Efektif","Efektif","Sangat efektif","Efektif","Cukup efektif","Sangat efektif","Cukup efektif"),
+  stringsAsFactors = FALSE
+)
+
+cat("Jumlah responden:", nrow(df), "\n")
+head(df)
+```
+
+# Statistik Deskriptif
+
+```{r fungsi}
+tabel_frek <- function(x) {
+  n <- sum(!is.na(x))
+  t <- sort(table(x), decreasing = TRUE)
+  data.frame(Kategori = names(t),
+             Jumlah = as.integer(t),
+             Persen = round(as.integer(t) / n * 100, 1))
+}
+```
+
+## Karakteristik responden
+
+```{r karakteristik}
+knitr::kable(tabel_frek(df$jurusan), caption = "Jurusan")
+knitr::kable(tabel_frek(df$angkatan), caption = "Angkatan")
+knitr::kable(tabel_frek(df$akun), caption = "Memiliki akun Instagram")
+```
+
+## Pola penggunaan
+
+```{r pola, fig.width=8, fig.height=4}
+knitr::kable(tabel_frek(df$frekuensi), caption = "Frekuensi penggunaan Instagram")
+
+urut <- c("Jarang", "1-2 kali sehari", "3-5 kali sehari", "Lebih dari 5 kali sehari")
+p <- round(prop.table(table(factor(df$frekuensi, levels = urut))) * 100, 1)
+par(mar = c(5, 12, 3, 2))
+b <- barplot(p, horiz = TRUE, las = 1, col = "#10246b", xlim = c(0, 50),
+             main = "Frekuensi penggunaan Instagram (%)")
+text(p, b, labels = paste0(p, "%"), pos = 4)
+```
+
+## Berkenalan dan teman baru
+
+```{r kenal}
+knitr::kable(tabel_frek(df$berkenalan), caption = "Berkenalan lewat Instagram")
+knitr::kable(tabel_frek(df$teman_baru), caption = "Mendapat teman baru lewat Instagram")
+```
+
+## Fitur yang digunakan
+
+```{r fitur, fig.width=8, fig.height=4}
+knitr::kable(tabel_frek(df$fitur), caption = "Fitur untuk membangun relasi")
+
+f <- tabel_frek(df$fitur)
+f <- f[order(f$Persen), ]
+par(mar = c(5, 12, 3, 2))
+b <- barplot(f$Persen, names.arg = f$Kategori, horiz = TRUE, las = 1,
+             col = "#c2308f", xlim = c(0, 60),
+             main = "Fitur Instagram untuk membangun relasi (%)")
+text(f$Persen, b, labels = paste0(f$Persen, "%"), pos = 4)
+```
+
+## Menjaga hubungan dan efektivitas
+
+```{r persepsi}
+knitr::kable(tabel_frek(df$menjaga), caption = "Instagram membantu menjaga hubungan")
+knitr::kable(tabel_frek(df$efektivitas), caption = "Efektivitas memperluas relasi (1 responden tidak mengisi)")
+```
+
+# Uji Hubungan
+
+Pertanyaan: apakah kebiasaan berkenalan lewat Instagram berhubungan dengan mendapatkan teman baru?
+
+```{r uji}
+tab <- table(df$berkenalan, df$teman_baru)
+tab
+
+uji <- suppressWarnings(chisq.test(tab))
+uji
+cat("\nNilai harapan terkecil:", round(min(uji$expected), 2), "\n")
+
+# Uji Fisher: 'Tidak pernah' vs yang pernah berkenalan
+tab2 <- table(df$berkenalan == "Tidak pernah", df$teman_baru)
+fisher.test(tab2)
+```
+
+Sebagian sel punya nilai harapan di bawah 5, jadi hasil chi-square dipertegas dengan uji Fisher exact. Keduanya menunjukkan hubungan yang signifikan (p < 0,05).
+
+```{r grafik-uji, fig.width=7, fig.height=4}
+pr <- round(prop.table(tab, 1)[, "Ya"] * 100, 1)
+pr <- pr[c("Tidak pernah", "Kadang-kadang", "Sering")]
+b <- barplot(pr, col = "#10246b", ylim = c(0, 115),
+             main = "Mendapat teman baru menurut kebiasaan berkenalan (%)",
+             ylab = "Persen yang mendapat teman baru")
+text(b, pr, labels = paste0(pr, "%"), pos = 3)
+```
+
+# Skor Rata-rata
+
+```{r skor}
+skor_ef <- c("Tidak efektif" = 1, "Cukup efektif" = 2, "Efektif" = 3, "Sangat efektif" = 4)
+skor_jg <- c("Tidak membantu" = 1, "Cukup membantu" = 2, "Membantu" = 3, "Sangat membantu" = 4)
+cat("Rata-rata skor efektivitas (1-4):", round(mean(skor_ef[df$efektivitas], na.rm = TRUE), 2), "\n")
+cat("Rata-rata skor menjaga hubungan (1-4):", round(mean(skor_jg[df$menjaga], na.rm = TRUE), 2), "\n")
+```
+
+# Kesimpulan
+
+1. Hampir semua responden memiliki akun Instagram (98,2%) dan 83,6% mendapat teman baru lewat Instagram.
+2. Follow akun mahasiswa lain (47,3%) dan DM (23,6%) adalah fitur yang paling banyak dipakai.
+3. Mahasiswa yang lebih sering berkenalan lewat Instagram lebih mungkin mendapat teman baru (signifikan).
+4. Sekitar 68,5% menilai Instagram efektif atau sangat efektif untuk memperluas relasi.
+5. Limitasi: sampel kecil, didominasi Informatika (54,5%) dan angkatan 2026 (83,6%).
